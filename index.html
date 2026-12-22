@@ -1,146 +1,294 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<base target="_blank">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b1a17">
+<meta name="apple-mobile-web-app-title" content="Buscador EFO">
 <title>Buscador EFO</title>
+<base target="_blank">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
 <style>
 :root{--creme:#f6f1e4;--papel:#fffdf7;--preto:#1b1a17;--ouro:#b8923a;--ouro2:#7a5c16;--cinza:#5f5a4e;--linha:#ddd3bb}
 *{box-sizing:border-box}
-body{margin:0;background:var(--creme);color:var(--preto);font:16px/1.5 Rawline,Arial,sans-serif}
-header{background:var(--preto);color:#fff;border-bottom:4px solid var(--ouro);padding:18px 16px}
+body{margin:0;background:var(--creme);color:var(--preto);font:16px/1.5 Rawline,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .w{max-width:820px;margin:0 auto}
-h1{font-size:21px;margin:0 0 12px;font-weight:700}
-form{display:flex;gap:8px}
-input{flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--ouro);border-radius:6px;background:#fff;color:var(--preto)}
-button{font:inherit;cursor:pointer}
-form button{border:0;border-radius:6px;background:var(--ouro);color:var(--preto);font-weight:700;padding:0 18px}
+header{background:var(--preto);color:#fff;border-bottom:4px solid var(--ouro);padding:12px 16px 14px}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.topo img{height:56px;width:auto;flex:none;filter:drop-shadow(0 0 1px #d9c68f)}
+h1{font-size:21px;line-height:1.2;margin:0;font-weight:700}
+.sub{font-size:14px;color:#d9d2c0}
+form{display:flex;gap:8px;position:relative}
+input{flex:1;min-width:0;font:inherit;font-size:17px;height:48px;padding:0 14px;border:2px solid var(--ouro);border-radius:6px;background:#fff;color:var(--preto);-webkit-appearance:none}
+button,select{font:inherit;color:inherit;cursor:pointer}
+form button{border:0;border-radius:6px;background:var(--ouro);color:var(--preto);font-weight:700;padding:0 18px;height:48px}
 :focus-visible{outline:3px solid #6aa3e8;outline-offset:2px}
-main{padding:14px 16px 40px}
-.abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.abas button,.ex button{white-space:nowrap;border:1px solid var(--linha);background:var(--papel);color:var(--preto);border-radius:18px;padding:7px 14px;font-size:15px}
+#sug{position:absolute;z-index:5;top:52px;left:0;right:0;margin:0;padding:4px 0;list-style:none;background:#fff;color:var(--preto);border:1px solid var(--linha);border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+#sug li{padding:10px 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sug li[aria-selected=true],#sug li:hover{background:#f3e9cd}
+main{padding:12px 16px 40px}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button,.ex button{white-space:nowrap;border:1px solid var(--linha);background:var(--papel);border-radius:20px;padding:8px 14px;font-size:15px}
 .abas button[aria-pressed=true]{background:var(--preto);color:#fff;border-color:var(--preto)}
-h2{font-size:17px;margin:20px 0 8px}
-.r{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:12px 14px;margin-bottom:8px;overflow-wrap:anywhere}
+.filtros{display:flex;gap:8px;margin:4px 0 0}
+.filtros label{flex:1;min-width:0;max-width:260px}
+.filtros select{width:100%;height:42px;padding:0 8px;font-size:15px;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#res{padding-top:10px}
+h2{font-size:17px;margin:8px 0}
+.r+h2,.mais+h2{margin-top:18px}
+.r{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:12px 14px 6px;margin-bottom:8px;overflow-wrap:anywhere}
 .r a.t{color:var(--preto);font-weight:700;text-decoration-color:var(--ouro);text-underline-offset:3px}
-.tp{font-size:13px;color:var(--ouro2);font-weight:700}
+.tp{font-size:14px;color:var(--ouro2);font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.tp span+span{color:var(--cinza);font-weight:400;white-space:nowrap}
 .c{font-size:14px;color:var(--cinza)}
 .x{margin:6px 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .x.tudo{display:block}
 mark{background:#f3dc9a;color:inherit;padding:0 1px}
-.a{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-top:4px}
-.a a,.a button,.mais{color:var(--ouro2);background:none;border:0;padding:4px 0;text-decoration:underline;font-size:15px}
+.a{display:flex;gap:4px 18px;flex-wrap:wrap}
+.a a,.a button,.mais{color:var(--ouro2);background:none;border:0;padding:8px 0;text-decoration:underline;font-size:15px}
 .ex{display:flex;flex-wrap:wrap;gap:8px}
 .msg{padding:14px 0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:8px 0 4px}
+.grade a{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#e9e1cc;border-radius:6px;overflow:hidden;font-size:14px;color:var(--cinza);text-align:center}
+.grade img{width:100%;height:100%;object-fit:cover;display:block}
 footer{font-size:14px;color:var(--cinza);margin-top:26px;border-top:1px solid var(--linha);padding-top:10px}
+@media(min-width:700px){.grade{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <h1>Buscador EFO</h1>
-  <form id="f" role="search">
-    <input id="q" type="search" aria-label="O que você procura" placeholder="Pasta, documento ou assunto da norma" autocomplete="off" maxlength="200">
+  <div class="topo"><img src="brasao.png" width="215" height="240" alt="Brasão do CHO, Tenentes 2027"><div><h1>Buscador EFO</h1><div class="sub">Pastas, documentos, normas e fotos</div></div></div>
+  <form id="f" role="search" target="_self">
+    <input id="q" type="search" aria-label="O que você procura" placeholder="O que você procura?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="200" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
     <button type="submit">Buscar</button>
+    <ul id="sug" role="listbox" aria-label="Sugestões" hidden></ul>
   </form>
 </div></header>
 <main class="w">
   <div id="inicio"><p>Digite como você falaria. A busca olha o nome das pastas, o nome dos documentos e o texto dentro deles.</p>
     <div class="ex" id="ex"></div></div>
   <div class="abas" id="abas" hidden></div>
+  <div class="filtros" id="filtros" hidden>
+    <label><span class="so">Curso</span><select id="curso"><option value="">Todos os cursos</option><option value="cho">CHO</option><option value="cfo1">CFO1</option><option value="cfo2">CFO2</option><option value="cfo3">CFO3</option></select></label>
+    <label><span class="so">Ordem</span><select id="ord"><option value="">Mais relevantes</option><option value="data">Mais recentes</option></select></label>
+  </div>
   <div id="res" aria-live="polite"></div>
   <footer id="pe"></footer>
 </main>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbxJ14ET7fvgQDBZQAEvK3JCWs-byENx7LjPFiibbwXK4Kikbpd85jkkIvi7m5gKtLSN/exec';
-var INICIAL = new URLSearchParams(location.search).get('q') || '';
-// Sem cookies: o Google não vê conta nenhuma, então várias contas logadas não atrapalham.
-function consultar(q, vez) {
-  return fetch(API + '?api=1' + (q ? '&q=' + encodeURIComponent(q) : ''), { credentials: 'omit' })
-    .then(function (r) { return r.json(); })
-    .catch(function (e) { if (vez) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return consultar(q, 1); }); });
-}
-var ultimo = null, aba = 'tudo', pedido = 0;
+var ultimo = null, fotos = null, aba = 'tudo', pedido = 0;
 var $ = function (i) { return document.getElementById(i); };
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function botao(cls, txt, f) { var b = el('button', cls, txt); b.type = 'button'; b.onclick = f; return b; }
 function link(cls, txt, url) { var a = el('a', cls, txt); if (/^https:\/\//.test(url || '')) a.href = url; a.rel = 'noopener'; return a; }
 
-['desfile', 'corte de cabelo', 'art. 45 RI-APM', 'transgressão grave CEDM', 'cartilha CPU', 'OS estágio'].forEach(function (t) {
-  var b = el('button', '', t); b.type = 'button'; b.onclick = function () { $('q').value = t; ir(); }; $('ex').appendChild(b);
+// Sem cookies: o Google não vê conta nenhuma, então várias contas logadas não atrapalham.
+function consultar(par, vez) {
+  var u = API + '?api=1';
+  Object.keys(par).forEach(function (k) { if (par[k]) u += '&' + k + '=' + encodeURIComponent(par[k]); });
+  return fetch(u, { credentials: 'omit' }).then(function (r) { return r.json(); })
+    .catch(function (e) { if (vez) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return consultar(par, 1); }); });
+}
+
+['desfile', 'corte de cabelo', 'art. 45 RI-APM', 'IEPM', 'transgressão grave CEDM', 'cartilha CPU'].forEach(function (t) {
+  $('ex').appendChild(botao('', t, function () { $('q').value = t; ir(); }));
 });
 $('f').onsubmit = function (e) { e.preventDefault(); ir(); };
+$('curso').onchange = $('ord').onchange = function () { ir(true); };
 
-function ir() {
+function ir(manterAba) {
   var t = $('q').value.trim(); if (!t) return;
-  var meu = ++pedido;
-  $('q').blur(); $('inicio').hidden = true; $('abas').hidden = true;
+  var meu = ++pedido, par = { q: t, curso: $('curso').value, ord: $('ord').value };
+  fecharSug(); $('q').blur();
+  $('inicio').hidden = true; $('filtros').hidden = false; $('abas').hidden = true;
   $('res').replaceChildren(el('p', 'msg', 'Buscando...'));
-  try { history.replaceState(null, '', '?q=' + encodeURIComponent(t)); } catch (e) {}
-  consultar(t).then(function (r) { if (meu === pedido) { ultimo = r; aba = 'tudo'; mostrar(); } })
+  ultimo = fotos = null;
+  if (!manterAba) aba = /\b(fotos?|imagens?|álbum|album)\b/i.test(t) ? 'fotos' : 'tudo';
+  var url = Object.keys(par).filter(function (k) { return par[k]; }).map(function (k) { return k + '=' + encodeURIComponent(par[k]); }).join('&');
+  try { history.replaceState(null, '', '?' + url); } catch (e) {}
+  consultar(par).then(function (r) { if (meu === pedido) { ultimo = r; mostrar(); } })
     .catch(function () { if (meu === pedido) $('res').replaceChildren(el('p', 'msg', 'A busca falhou. Confira a internet e tente de novo.')); });
+  consultar({ q: t, curso: par.curso, ord: par.ord, fotos: 1 })
+    .then(function (r) { if (meu === pedido) { fotos = r && r.albuns ? r : { total: 0, albuns: [] }; if (ultimo) mostrar(true); } })
+    .catch(function () { if (meu === pedido) { fotos = { total: 0, albuns: [] }; if (ultimo) mostrar(true); } });
+}
+
+function dataBr(o) {
+  if (!o.d) return '';
+  if (o.m === 'a') return o.d.slice(0, 4);
+  return (o.m === 'm' ? 'alterado em ' : '') + o.d.split('-').reverse().join('/');
+}
+
+function copiar(txt, b) {
+  var fim = function (ok) { b.textContent = ok ? 'Copiado' : 'Não deu para copiar'; setTimeout(function () { b.textContent = 'Copiar link'; }, 2000); };
+  var antigo = function () {
+    var a = el('textarea'); a.value = txt; a.style.cssText = 'position:fixed;top:0;opacity:0'; a.readOnly = true;
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, txt.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove(); fim(ok);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function () { fim(true); }, antigo); else antigo();
 }
 
 function cartao(o) {
-  var d = el('div', 'r');
-  d.appendChild(el('div', 'tp', o.r ? o.r + (o.s ? ' do ' + o.s : '') : o.t));
+  var d = el('div', 'r'), topo = el('div', 'tp'), p;
+  topo.appendChild(el('span', '', o.r ? o.r + (o.s ? ' do ' + o.s : '') : o.t));
+  if (dataBr(o) && !o.s) topo.appendChild(el('span', '', dataBr(o)));
+  d.appendChild(topo);
   d.appendChild(link('t', o.n, o.l));
   if (o.x) {
-    var p = el('div', 'x');
+    p = el('div', 'x');
     o.x.forEach(function (s) { p.appendChild(s[1] ? el('mark', '', s[0]) : document.createTextNode(s[0])); });
     d.appendChild(p);
   }
-  d.appendChild(el('div', 'c', o.c));
+  if (o.c) d.appendChild(el('div', 'c', o.c));
   var a = el('div', 'a');
   if (o.x) {
-    var b = el('button', '', 'Ler trecho todo'); b.type = 'button';
-    b.onclick = function () { b.textContent = p.classList.toggle('tudo') ? 'Recolher' : 'Ler trecho todo'; };
+    var b = botao('', 'Ler trecho todo', function () { b.textContent = p.classList.toggle('tudo') ? 'Recolher' : 'Ler trecho todo'; });
     a.appendChild(b);
     requestAnimationFrame(function () { if (p.scrollHeight <= p.clientHeight + 2) b.remove(); });
   }
-  if (o.p) a.appendChild(link('', o.t === 'Pasta' ? 'Abrir pasta de cima' : 'Abrir a pasta dele', o.p));
-  if (a.childNodes.length) d.appendChild(a);
+  if (o.p) a.appendChild(link('', o.t === 'Pasta' ? 'Pasta de cima' : 'Abrir a pasta', o.p));
+  var c = botao('', 'Copiar link', function () { copiar(o.n + '\n' + o.l, c); });
+  a.appendChild(c);
+  d.appendChild(a);
   return d;
 }
 
-function mostrar() {
-  var r = ultimo, res = $('res'); res.replaceChildren();
+function miniatura(id) {
+  var a = link('', null, 'https://drive.google.com/file/d/' + id + '/view'), i = el('img'), vez = 0;
+  i.loading = 'lazy'; i.alt = 'Foto'; i.referrerPolicy = 'no-referrer';
+  i.onerror = function () {
+    if (vez++ < 1) setTimeout(function () { i.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w320'; }, 1200);
+    else a.replaceChildren('Abrir foto');
+  };
+  i.src = 'https://lh3.googleusercontent.com/d/' + id + '=w320';
+  a.appendChild(i);
+  return a;
+}
+
+function album(o) {
+  var d = el('div', 'r'), topo = el('div', 'tp'), n = 9, g = el('div', 'grade'), a = el('div', 'a');
+  topo.appendChild(el('span', '', o.q + (o.q === 1 ? ' foto' : ' fotos')));
+  if (dataBr(o)) topo.appendChild(el('span', '', dataBr(o)));
+  d.appendChild(topo); d.appendChild(link('t', o.n, o.l)); d.appendChild(el('div', 'c', o.c));
+  o.f.slice(0, n).forEach(function (id) { g.appendChild(miniatura(id)); });
+  d.appendChild(g);
+  if (o.f.length > n) var b = a.appendChild(botao('', 'Mostrar mais', function () { o.f.slice(n).forEach(function (id) { g.appendChild(miniatura(id)); }); b.remove(); }));
+  a.appendChild(link('', o.q > o.f.length ? 'Ver as ' + o.q + ' no Drive' : 'Abrir a pasta', o.l));
+  var c = botao('', 'Copiar link', function () { copiar(o.n + '\n' + o.l, c); });
+  a.appendChild(c); d.appendChild(a);
+  return d;
+}
+
+function trocar(x) { aba = x; mostrar(); scrollTo(0, 0); }
+
+function mostrar(soChegouFoto) {
+  var r = ultimo, res = $('res');
+  // Fotos que chegam depois não mexem na tela de quem já está lendo mais abaixo.
+  var y = scrollY;
+  res.replaceChildren();
   if (r.semIndice) { res.appendChild(el('p', 'msg', 'O índice ainda está sendo montado. Volte em alguns minutos.')); return; }
+  var nf = fotos ? fotos.total : 0;
   var g = [['pastas', 'Pastas', r.nPastas], ['trechos', 'Dentro dos documentos', r.trechos.length], ['documentos', 'Documentos', r.nDocumentos]];
   if (r.norma || r.artigo) g.unshift(g.splice(1, 1)[0]);
-  (r.correcoes || []).forEach(function (c) { res.appendChild(el('p', 'c', 'Não achei "' + c[0] + '". Busquei por "' + c[1] + '".')); });
-  if (r.parcial) res.appendChild(el('p', 'c', 'Nada reúne todas as palavras. Estes têm parte delas.'));
   var n = g.reduce(function (s, x) { return s + x[2]; }, 0);
-  if (!n) { res.appendChild(el('p', 'msg', 'Nada encontrado. Tente menos palavras ou outro termo.')); return; }
-  var ab = $('abas'); ab.hidden = false; ab.replaceChildren();
-  [['tudo', 'Tudo', n]].concat(g).forEach(function (x) {
+  if (aba === 'fotos' && fotos && !nf) aba = 'tudo';
+
+  var ab = $('abas'); ab.hidden = !(n + nf); ab.replaceChildren();
+  [['tudo', 'Tudo', n + nf]].concat(g, [['fotos', 'Fotos', nf]]).forEach(function (x) {
     if (!x[2]) return;
-    var b = el('button', '', x[1] + ' (' + x[2] + ')'); b.type = 'button'; b.setAttribute('aria-pressed', aba === x[0]);
-    b.onclick = function () { aba = x[0]; mostrar(); }; ab.appendChild(b);
+    var b = botao('', x[1] + (x[0] === 'tudo' ? '' : ' (' + x[2] + ')'), function () { trocar(x[0]); });
+    b.setAttribute('aria-pressed', aba === x[0]); ab.appendChild(b);
   });
+
+  (r.correcoes || []).forEach(function (c) { res.appendChild(el('p', 'c', 'Não achei "' + c[0] + '". Busquei por "' + c[1] + '".')); });
+  if (aba === 'fotos') {
+    if (!fotos) { res.appendChild(el('p', 'msg', 'Procurando fotos...')); return; }
+    fotos.albuns.forEach(function (o) { res.appendChild(album(o)); });
+    if (fotos.nAlbuns > fotos.albuns.length) res.appendChild(el('p', 'c', 'Mostrando ' + fotos.albuns.length + ' de ' + fotos.nAlbuns + ' pastas com fotos. Acrescente uma palavra para afinar.'));
+    return;
+  }
+  if (!n && !nf) {
+    res.appendChild(el('p', 'msg', !fotos ? 'Procurando fotos...' : $('curso').value ? 'Nada encontrado para este curso. Tente em todos os cursos.' : 'Nada encontrado. Tente menos palavras ou outro termo.'));
+    return;
+  }
+  if (r.parcial) res.appendChild(el('p', 'c', 'Nada reúne todas as palavras. Estes têm parte delas.'));
   g.forEach(function (x) {
     var lista = r[x[0]];
     if (!lista.length || (aba !== 'tudo' && aba !== x[0])) return;
     res.appendChild(el('h2', '', x[1]));
-    var corte = aba === 'tudo' ? 5 : lista.length;
+    var corte = aba === 'tudo' ? 4 : lista.length;
     lista.slice(0, corte).forEach(function (o) { res.appendChild(cartao(o)); });
-    if (lista.length > corte) {
-      var m = el('button', 'mais', 'Ver mais em ' + x[1].toLowerCase()); m.type = 'button';
-      m.onclick = function () { aba = x[0]; mostrar(); scrollTo(0, 0); }; res.appendChild(m);
-    }
+    if (lista.length > corte) res.appendChild(botao('mais', 'Ver mais em ' + x[1].toLowerCase(), function () { trocar(x[0]); }));
     if (aba !== 'tudo' && x[2] > lista.length) res.appendChild(el('p', 'c', 'Mostrando os ' + lista.length + ' melhores de ' + x[2] + '. Acrescente uma palavra para afinar.'));
   });
+  if (aba === 'tudo' && nf) {
+    res.appendChild(el('h2', '', 'Fotos'));
+    var gr = el('div', 'grade'), ids = [];
+    for (var i = 0; ids.length < 6 && i < 6; i++) fotos.albuns.forEach(function (o) { if (o.f[i] && ids.length < 6) ids.push(o.f[i]); });
+    ids.forEach(function (id) { gr.appendChild(miniatura(id)); });
+    res.appendChild(gr);
+    res.appendChild(botao('mais', nf === 1 ? 'Ver a foto' : 'Ver as ' + nf + ' fotos', function () { trocar('fotos'); }));
+  }
+  if (soChegouFoto) scrollTo(0, y);
 }
 
-consultar('').then(function (s) {
+// Sugestões: só depois de 3 letras, no máximo 5, e somem sozinhas. Tudo roda no aparelho, sem consultar a rede a cada tecla.
+var lista = null, marcada = -1, espera;
+function simples(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function fecharSug() { clearTimeout(espera); $('sug').hidden = true; marcada = -1; $('q').setAttribute('aria-expanded', 'false'); $('q').removeAttribute('aria-activedescendant'); }
+function carregarSug() {
+  if (lista) return; lista = [];
+  consultar({ sug: 1 }).then(function (r) { if (Array.isArray(r)) lista = r.map(function (s) { return [s, ' ' + simples(s)]; }); }).catch(function () {});
+}
+function sugerir() {
+  var t = simples($('q').value).trim(); fecharSug();
+  if (t.length < 3 || !lista) return;
+  var ps = t.split(/\s+/), ach = lista.filter(function (x) { return x[1].trim() !== t && ps.every(function (p) { return x[1].indexOf(' ' + p) >= 0; }); })
+    .sort(function (a, b) { return a[1].indexOf(' ' + ps[0]) - b[1].indexOf(' ' + ps[0]) || a[0].length - b[0].length; }).slice(0, 5);
+  if (!ach.length) return;
+  $('sug').replaceChildren.apply($('sug'), ach.map(function (x, i) {
+    var li = el('li', '', x[0]); li.id = 'sug' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+    li.onmousedown = function (e) { e.preventDefault(); };
+    li.onclick = function () { $('q').value = x[0]; ir(); };
+    return li;
+  }));
+  $('sug').hidden = false; $('q').setAttribute('aria-expanded', 'true');
+}
+$('q').addEventListener('focus', carregarSug);
+$('q').addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(sugerir, 180); });
+$('q').addEventListener('blur', function () { setTimeout(fecharSug, 120); });
+$('q').addEventListener('keydown', function (e) {
+  var li = $('sug').children;
+  if ($('sug').hidden) return;
+  if (e.key === 'Escape') { e.preventDefault(); fecharSug(); return; }
+  if (e.key === 'Enter' && marcada >= 0) { e.preventDefault(); li[marcada].click(); return; }
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  marcada = (marcada + (e.key === 'ArrowDown' ? 1 : li.length - (marcada < 0 ? 0 : 1))) % li.length;
+  for (var i = 0; i < li.length; i++) li[i].setAttribute('aria-selected', i === marcada);
+  $('q').setAttribute('aria-activedescendant', 'sug' + marcada);
+});
+
+consultar({ st: 1 }).then(function (s) {
   if (!s || !s.em) return;
-  var t = s.itens + ' pastas e documentos no índice. Atualizado em ' + new Date(s.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + '.';
-  if (s.fase !== 'pronto') t += s.fase === 'varrer' ? ' Ainda procurando pastas.' : ' Ainda faltam ' + s.faltaLer + ' documentos para ler por dentro.';
+  var t = s.itens.toLocaleString('pt-BR') + ' pastas e documentos' + (s.fotos ? ' e ' + s.fotos.toLocaleString('pt-BR') + ' fotos' : '') + ' na busca. Atualizado em ' +
+    new Date(s.em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + '.';
+  if (s.fase !== 'pronto') t += s.fase === 'varrer' ? ' Ainda percorrendo as pastas.' : ' Ainda faltam ' + s.faltaLer.toLocaleString('pt-BR') + ' documentos para ler por dentro.';
   $('pe').textContent = t + ' Os links abrem conforme a sua permissão no Drive.';
 }).catch(function () {});
-if (INICIAL) { $('q').value = INICIAL; ir(); }
+
+var ini = new URLSearchParams(location.search);
+if (ini.get('q')) { $('q').value = ini.get('q'); $('curso').value = ini.get('curso') || ''; $('ord').value = ini.get('ord') || ''; ir(); }
 </script>
 </body>
 </html>
